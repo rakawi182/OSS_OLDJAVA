@@ -6,8 +6,12 @@ Untuk mengutip aplikasi ini, lihat [`CITATION.cff`](CITATION.cff).
 
 ## Ephemeris dan astronomi modern
 
+- Moisson, X. & Bretagnon, P. (2001). Analytical planetary solution VSOP2000. *Celestial Mechanics and Dynamical Astronomy*, 80, 205–213. Sumber seri **IPS2000** (Bumi–Bulan barycenter, 3.607 suku) yang dipakai untuk Matahari pada 500–2498 M.
 - Bretagnon, P. & Francou, G. (1988). Planetary theories in rectangular and spherical variables: VSOP87 solutions. *Astronomy & Astrophysics*, 202, 309–315.
-- Chapront-Touzé, M. & Chapront, J. (1983). The lunar ephemeris ELP 2000. *Astronomy & Astrophysics*, 124(1), 50–62.
+- Chapront, J. & Francou, G. (2002). *Lunar solution ELP, version ELP/MPP02*. Observatoire de Paris, SYRTE (UMR 8630/CNRS); catatan `elpmpp02.pdf`, berkas deret `ELP_MAIN.S1–S3`, `ELP_PERT.S1–S3`, dan `ELPMPP02.for`. Mesin Bulan OSS saat ini.
+- Chapront, J. & Francou, G. (2003). The lunar theory ELP revisited. Introduction of new planetary perturbations. *Astronomy & Astrophysics*, 404, 735–742.
+- Bidart, P. (2001). Perturbasi planet MPP01 (perturbasi planet langsung dan tak langsung yang dipakai ELP/MPP02), dikutip melalui Chapront & Francou (2002, 2003).
+- Chapront-Touzé, M. & Chapront, J. (1983). The lunar ephemeris ELP 2000 (mesin lama OSS, kini hanya sebagai pembanding). *Astronomy & Astrophysics*, 124(1), 50–62.
 - Chapront-Touzé, M., Chapront, J. & Francou, G. (1985; cetak ulang 2001). *Lunar solution ELP, version ELP 2000-82B*. Observatoire de Paris – SYRTE.
 - Chapront-Touzé, M. & Chapront, J. (1987). ELP2000-85 : une solution du mouvement de la Lune couvrant la période historique. *Notes Scientifiques et Techniques du Bureau des Longitudes*, S021.
 - Chapront, J., Chapront-Touzé, M. & Francou, G. (2002). A new determination of lunar orbital parameters, precession constant and tidal acceleration from LLR measurements. *Astronomy & Astrophysics*, 387, 700–709.
@@ -25,6 +29,7 @@ Untuk mengutip aplikasi ini, lihat [`CITATION.cff`](CITATION.cff).
 - Capitaine, N., Wallace, P.T. & Chapront, J. (2003). Expressions for IAU 2000 precession quantities (model P03). *Astronomy & Astrophysics*, 412, 567.
 - Capitaine, N., Wallace, P.T. & Chapront, J. (2005). *Astronomy & Astrophysics*, 432, 355 (koreksi konsistensi IAU 2006).
 - Mathews, P.M., Herring, T.A. & Buffett, B.A. (2002). Nutasi IAU 2000A.
+- Herring, T.A., Mathews, P.M. & Buffett, B.A. (2002). Modeling of nutation-precession: Very long baseline interferometry results. *Journal of Geophysical Research*, 107(B4), 2069. Sumber koreksi Δp = −0,29965″/abad pada bujur Bulan.
 
 ## Rotasi Bumi, ΔT, dan eklips
 
@@ -93,4 +98,4 @@ Teks primer yang dirujuk lewat Hayashi (2017) dan Bag (2003): Vedāṅgajyotiṣ
 
 ## Catatan lisensi data pihak ketiga
 
-Kode OSS ΩLDJAVA berlisensi MIT, tetapi data dan seri yang tertanam berasal dari penyedia lain (IMCCE / Observatoire de Paris untuk VSOP87D dan ELP, IERS, NASA, ESA dan CDS untuk Hipparcos, HGCA, dan GCVS, IAU WGSN, serta publikasi ilmiah di atas). Tabel rasio satuan waktu disusun dari Hayashi (2017), yang berlisensi CC BY-SA 4.0; ikuti ketentuan atribusi dan pembagian-serupa lisensi itu bila tabelnya didistribusikan terpisah. Ketentuan penggunaan dan atribusi mengikuti penyedia masing-masing. Mohon periksa syarat terbaru mereka sebelum mendistribusikan ulang data tersebut secara terpisah dari aplikasi.
+Kode OSS ΩLDJAVA berlisensi MIT, tetapi data dan seri yang tertanam berasal dari penyedia lain (IMCCE / Observatoire de Paris untuk VSOP87D dan IPS2000, SYRTE / Observatoire de Paris untuk ELP/MPP02, IERS, NASA, ESA dan CDS untuk Hipparcos, HGCA, dan GCVS, IAU WGSN, serta publikasi ilmiah di atas). Tabel rasio satuan waktu disusun dari Hayashi (2017), yang berlisensi CC BY-SA 4.0; ikuti ketentuan atribusi dan pembagian-serupa lisensi itu bila tabelnya didistribusikan terpisah. Ketentuan penggunaan dan atribusi mengikuti penyedia masing-masing. Mohon periksa syarat terbaru mereka sebelum mendistribusikan ulang data tersebut secara terpisah dari aplikasi.

@@ -2,6 +2,35 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/).
 
+## [R2026_11, revisi 5] — 2026-11-29
+### Diubah
+- **Mesin Bulan: ELP2000-82B diganti ELP/MPP02** (Chapront & Francou 2002/2003; fit LLR 1970–2001; 35.901 suku dari `ELP_MAIN.S1–S3` dan `ELP_PERT.S1–S3`, dimuat utuh). Percepatan sekuler pasang-surut Bulan diset ke −25,858″/abad² (Chapront dkk. 2002) lewat koreksi ΔW1 = −0,0237″·T² (ṅ_model = −25,8107″/abad²), aktif secara bawaan; `ELPMPP02.set_tidal_correction(false)` memberi ELP/MPP02 persis seperti terbitan. Bujur dibawa ke ekuinoks rata-rata tanggal dengan p_A (Laskar 1986) + Δp·T, Δp = −0,29965″/abad (Herring dkk. 2002); koreksi titik tolak γ′ (+0,099″, khusus ELP2000-82B) dihapus.
+- **Matahari: IPS2000** (Moisson & Bretagnon 2001; 3.607 suku Bumi–Bulan barycenter) dipakai pada 20 Des 499 – 23 Agu 2498 M, VSOP87D di luar rentang itu, dengan transisi mulus 10 tahun di kedua tepi. Bumi = EMB − Bulan/(1+81,30057) memakai vektor Bulan ELP/MPP02 (tanpa ini bujur Bumi salah 4,6″ RMS). IPS2000 dipasangi koreksi empiris hasil fit ke DE441 (Δλ = 0,0488″ + 0,00035″·T + 0,00109″·T²; Δβ = 0,0404″ sin λ − 0,0104″ cos λ).
+- Semua panel yang memakai posisi Matahari dan Bulan (Beranda, Real-time, Tanggal, Damais & Zodiak, Audit Damais, Bulan ↔ Yogatārā, Heliacal Rise, kalender Saṅkrānti) kini memakai mesin baru. Halaman **Referensi** (sumber, catatan teknis bagian 1–7, validasi) dan ringkasan di Beranda disesuaikan.
+- Blok validasi gerhana NASA 500–1500 M dan blok `damais-validation` dihitung ulang dengan mesin baru.
+
+### Hasil uji (dijalankan di luar browser, epok sama dengan kartu Horizons)
+- **ELP/MPP02 vs DE441, 1900–2101** (202 epok tahunan, geometris): RMS bujur 0,013″, lintang 0,030″ (selisih orientasi kerangka ICRS ≈ 0,03″), RMS Δr 0,06 km, maks. 0,1 km. Mesin lama: RMS Δr 0,48 km, bujur 0,26″.
+- **ELP/MPP02 vs DE441, 500–1500 M** (295 epok, geometris): RMS Δr 2,5 km, bujur 1,33″, lintang 0,34″ (ṅ = −25,858″/abad²). Tanpa koreksi (−25,8107″/abad² terbitan): 7,2 km dan 3,85″. Mesin lama: 25 km dan 9,8″.
+- **Bulan toposentrik vs Horizons, 1900–2101** (184 epok): RMS ΔRA·cos δ 0,10″, ΔDec 0,03″ (mesin lama 0,45″ dan 0,14″). **500–1500 M:** ≈ 2,9–3,8″ RMS (skenario B dan A), ≈ 0,8″ bila ΔT dipasangkan dengan ṅ (skenario C); mesin lama 12,5–14,7″ RMS, maks. ≈ 37″. Selisih Bulan pada era prasasti kini di bawah batas 10″ yang dikutip di catatan teknis.
+- **Matahari (IPS2000)** vs DE441 pada 497 epok: bujur geometris RMS 0,175″ (500–1500 M) dan 0,049″ (1900–2101) untuk IPS2000 mentah; 0,005″ dan 0,002″ dengan koreksi empiris; jarak 1,9 km RMS (VSOP87D saja: 0,380″, 0,0145″, 8,7 km). Posisi tampak toposentrik 500–1500 M ≈ 0,2–0,5″ RMS (VSOP87D saja 0,4–0,8″).
+- **Verifikasi porting ELP/MPP02** terhadap Tabel 8 `elpmpp02.pdf` (10 epok: 5 fit LLR 1980–2001, 5 fit DE405 58 SM–2132 M): |Δr| ≤ 1,2 cm (pembulatan cetak dan penjumlahan double), kecepatan ≤ 0,006 m/hari; argumen fundamental (Tabel 1, 3, 4.3.2) selisih ≤ 3×10⁻⁷″.
+- **Simpul Bulan sejati vs DE441, 1900–2101:** IAU 2006 RMS 0,23″, maks. 0,46″ (mesin lama maks. 1,34″).
+- **Gerhana vs katalog NASA 500–1500 M** (2.374 gerhana Matahari, 2.424 gerhana Bulan): median |ΔTD| gerhana Matahari 0,2–1,8 s per abad (mesin lama: 36 s pada 500–600 M menyusut ke 4 s pada 1400–1500 M); |Δγ| ≈ 0,0001–0,0003; jenis cocok 2373/2374 (Matahari) dan 2422/2424 (Bulan).
+- **Audit Damais** (jam acuan 06:00 WIB, 124 tanggal): hanya tithi bagian A berubah (83/40/1 menjadi 84/39/1); hitungan B–J sama dengan mesin lama. `damais-validation`: peringkat 1 pada 124/124; hanya tithi A.68 Taji (901-04-08) berubah dari 16 menjadi 17. Integrasi panchanga pada 400 tanggal acak 1–1300 M: tidak ada pergantian tithi; elongasi bergeser rata-rata +0,0024°, maks. 0,0142°.
+
+### Ditambahkan
+- Folder `validation/`: `eclipse_validation_tools_ELPMPP02.zip` (skrip Node.js dan Python, keluaran per gerhana, dan ringkasan pita untuk validasi gerhana vs NASA) dan `damais_audit_ELPMPP02_vs_old.json` (audit Damais, ELP/MPP02 lawan ELP2000-82B).
+- `CITATIONS.md`: Chapront & Francou (2003), Moisson & Bretagnon (2001), Bidart (2001, via Chapront & Francou), Herring dkk. (2002).
+
+### Keterbatasan
+- Koreksi empiris IPS2000 bukan bagian dari solusi yang dipublikasikan. Konstanta 0,049″ sebesar sudut bingkai JPL405 (Tabel 7 `elpmpp02.pdf`: 0,050″); suku T dan T² belum dijelaskan, dan kecocokannya belum diuji pada 1500–1900 M maupun 2101–2498 M.
+- Bagian non-pasut W1·t² ELP/MPP02 (+6,0590″) diasumsikan sama dengan ELP2000-82B untuk menurunkan ṅ_model; `elpmpp02.pdf` tidak menyebut dekomposisi ini. Koreksi ΔW1 berefek 0,024″ pada 2100 dan ≈ 2,4″ pada 1000 M.
+- Kecocokan dengan katalog gerhana NASA bukan akurasi independen: katalog itu memakai teori Bulan berbasis ELP dan teori Matahari seangkatan VSOP87. Median selisih gerhana Matahari naik menjadi 1,0–1,8 s pada 500–800 M karena IPS2000 lebih dekat ke DE441 daripada teori Matahari katalog NASA.
+- Tiga jenis gerhana tidak cocok dengan NASA, semuanya tepat di ambang klasifikasi: satu hibrida 881 (OSS: total), dua gerhana Bulan total 767 dan 792 (magnitudo umbra 1,0002 dan 1,0004 menurut NASA). Simpul Bulan sejati berselisih 2,1″ pada 1041 M.
+- Selisih terhadap DE441 adalah selisih antarmodel, bukan galat terhadap langit. ΔT historis tetap menjadi sumber ketidakpastian utama untuk era prasasti.
+- Ukuran berkas sekitar 9,1 MB. Nama berkas tetap `OSS_OLDJAVA_R2026_11.html`, sehingga `sw.js` dan `index.html` tidak berubah.
+
 ## [R2026_11, revisi 4] — 2026-11-17
 ### Ditambahkan
 - Kartu **Validation — Old Javanese Era (500–1500 AD) vs JPL Horizons DE441** di halaman Referensi, dijalankan dengan tombol **Run** (tidak berjalan otomatis; ada tombol Recompute dan Download CSV). Memakai 295 epok DE441 (langkah 1242,3 hari): state geosentrik Bumi (VSOP87D, rotasi IAU 2006 dan IAU 1976) dan Bulan (ELP82B, suku sekuler hidup dan mati), posisi tampak toposentrik Matahari dan Bulan di Jolotundo (skenario A: TT dan UT1 dari Horizons; skenario B: ΔT OSS dan UT1 = UT), perbandingan ΔT OSS dengan Horizons (informasi, bukan penilaian ΔT), gerbang regresi untuk skenario A, dan tabel 295 epok.
