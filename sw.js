@@ -11,7 +11,8 @@
  * Bila nama berkas HTML tetap sama, tidak ada yang perlu diubah.
  */
 const APP_FILE = 'OSS_OLDJAVA_R2026_11.html';
-const CACHE = 'oss-oldjava-v2';
+const PREFIX = 'oss-oldjava-';       // hanya cache berawalan ini yang dikelola/dihapus oleh SW ini
+const CACHE = PREFIX + 'v2';
 const CORE = [
   APP_FILE,
   'manifest.webmanifest',
@@ -25,7 +26,7 @@ const CORE = [
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(CORE.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+      return Promise.all(CORE.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -33,7 +34,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
