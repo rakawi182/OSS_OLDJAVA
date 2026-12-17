@@ -32,7 +32,7 @@ Halaman-halaman di dalam aplikasi:
 
 Inti perhitungan:
 
-- **Ephemeris:** **IPS2000** (Moisson & Bretagnon 2001; 3.607 suku, Bumi–Bulan barycenter) untuk Matahari pada 20 Des 499 – 23 Agu 2498 M, dan **VSOP87D** di luar rentang itu (transisi mulus 10 tahun di kedua tepi). **ELP/MPP02** (Chapront & Francou 2002/2003; fit LLR; 35.901 suku dari enam berkas `ELP_MAIN.S1–S3` dan `ELP_PERT.S1–S3`) untuk Bulan, menggantikan ELP2000-82B. Semua deret dimuat utuh tanpa pemotongan suku. Percepatan sekuler pasang-surut Bulan diset ke −25,858″/abad² (Chapront dkk. 2002; pasangan konsisten dengan ΔT Morrison dkk. 2021) lewat koreksi ΔW1 = −0,0237″·T², aktif secara bawaan. Koreksi empiris kecil pada IPS2000 (hasil fit ke DE441) dijelaskan di bagian Akurasi dan di halaman **Referensi**.
+- **Ephemeris:** VSOP87D (Matahari) dan ELP2000-82B (Bulan), dimuat utuh tanpa pemotongan suku.
 - **Presesi dan nutasi:** model IAU 2006 / 2000A.
 - **Katalog bintang (Nakṣatra & Tārā):** Hipparcos New Reduction (van Leeuwen 2007; CDS I/311) untuk posisi epoch J1991.25, gerak diri jangka panjang Hipparcos–Gaia (HGCA EDR3; Brandt 2021) bila tersedia, dan presesi ke tanggal terpilih. Tabel nakṣatra dan yogatārā mengikuti Mukherji (1969); lihat [`CITATIONS.md`](CITATIONS.md).
 - **Heliacal rising dan setting (Nakṣatra & Tārā → Heliacal Rise):** model visibilitas mata telanjang Schaefer (1993), dengan konstanta ekstingsi k dan batas mata di zenit m<sub>z</sub> mengikuti Schaefer (1987). Resolusi 1 hari, pengamat standar, horizon laut. Posisi bintang dari katalog Hipparcos + gerak diri + presesi OSS, posisi Matahari dari mesin VSOP87D OSS (ΔT OSS). Keluaran: tanggal, jam lokal, tinggi bintang dan Matahari, arcus visionis, azimut, margin (mag), lama bintang hilang dari langit, dan grafik visibilitas setahun.
@@ -47,7 +47,7 @@ Hasil uji silang terhadap JPL Horizons (DE441), termasuk uji era Jawa Kuno 500�
 1. Unduh berkas `OSS_OLDJAVA_R2026_11.html` (atau versi terbaru) dari repositori ini.
 2. Buka berkas itu di browser (Chrome, Firefox, Edge, dan sebagainya). Di Android, buka dari aplikasi pengelola berkas.
 
-Ukuran berkas sekitar 9,1 MB karena seluruh data dan seri ephemeris sudah tertanam. Pengaturan seperti DUT1 manual tidak disimpan setelah halaman dimuat ulang.
+Ukuran berkas sekitar 8,8 MB karena seluruh data dan seri ephemeris sudah tertanam. Pengaturan seperti DUT1 manual tidak disimpan setelah halaman dimuat ulang.
 
 ## Pasang sebagai aplikasi (PWA)
 
@@ -57,11 +57,11 @@ Aplikasi ini bisa dibuka lewat GitHub Pages dan dipasang di layar utama seperti 
 
 1. Buka alamat di atas di Chrome (Android) atau Safari (iPhone).
 2. Chrome: menu ⋮ → **Pasang aplikasi** / **Tambahkan ke layar utama**. Safari: **Bagikan** → **Tambah ke Layar Utama**.
-3. Setelah dibuka sekali, aplikasi berjalan **offline**. Setiap kali dibuka, versi terbaru diperiksa di latar belakang dan dipakai pada pembukaan berikutnya.
+3. Setelah dibuka sekali, aplikasi berjalan **offline**. Berkas tersimpan tidak diunduh ulang. Versi baru diambil bila `APP_VERSION` di `sw.js` dinaikkan.
 
 Mengaktifkan GitHub Pages: **Settings → Pages → Deploy from a branch → main / (root)**.
 
-Jika versi baru diunggah dengan nama berkas berbeda, ubah `APP_FILE` di `sw.js` dan `index.html`. Jika namanya sama, tidak ada yang perlu diubah.
+Jika versi baru diunggah dengan nama berkas berbeda, ubah `APP_FILE` di `sw.js` dan `index.html`. Jika namanya sama, cukup naikkan `APP_VERSION` di `sw.js`.
 
 ## Memperbarui data EOP IERS
 
@@ -78,10 +78,7 @@ Yang dilakukan skrip: menimpa data final dengan C04 terbaru, menambah rapid dan 
 
 ## Akurasi dan keterbatasan
 
-- Untuk era prasasti Jawa Kuno (abad ke-8 sampai ke-16 M), **ΔT historis** harus diperhitungkan sebagai sumber ketidakpastian: orde puluhan sampai ratusan detik untuk 702–1299 M (Morrison dkk., 2021), dengan satu detik ΔT setara ≈ 0,55″ pada posisi Bulan dan ≈ 0,04″ pada posisi Matahari. Selisih OSS terhadap JPL Horizons DE441 pada 500–1500 M (posisi sudut toposentrik, 295 epok) adalah ≈ 0,2–0,5″ RMS untuk Matahari (IPS2000) dan ≈ 2,9–3,8″ RMS untuk Bulan (ELP/MPP02; ≈ 0,8″ bila ΔT dipasangkan dengan percepatan sekuler Bulan, skenario C). Dengan mesin lama ELP2000-82B selisih Bulan 12,5–14,7″ RMS (maks. ≈ 37″). Pada 1900–2101 (202 epok, geometris) ELP/MPP02 berselisih RMS 0,013″ (bujur) dan 0,030″ (lintang) dari DE441. DE441 adalah model pembanding, bukan kebenaran mutlak, sehingga angka-angka itu adalah selisih antarmodel, bukan galat terhadap langit, dan tidak dijumlahkan dengan ketidakpastian ΔT.
-- Koreksi empiris pada IPS2000 (Δλ = 0,0488″ + 0,00035″·T + 0,00109″·T²; Δβ = 0,0404″ sin λ − 0,0104″ cos λ; T dalam abad dari J2000) adalah hasil fit ke DE441 pada 497 epok (500–1500 M dan 1900–2101) dan **bukan bagian IPS2000 yang dipublikasikan**. Tanpa koreksi, IPS2000 mentah berselisih RMS 0,175″ (500–1500 M) dan 0,049″ (1900–2101) dari DE441; dengan koreksi 0,005″ dan 0,002″. Asal-usulnya dapat dipisah dengan perhitungan: (1) **Galat kerangka (≈ 0,0475″ konstan dan suku lintang).** Kerangka IPS2000 adalah ekuinoks dan ekliptika dinamis J2000 dengan ε = 84381,409″ dan ekuinoks pada RA −0,0517″ di kerangka ICRS (matriks pada `notice.txt` IPS2000), sedangkan OSS memutar vektornya dengan ε = 84381,448″ (ekliptika Horizons) lalu menerapkan bias IAU 2006. Selisih rotasi itu menghasilkan Δλ ≈ 0,0475″ tanpa suku T maupun T², dan Δβ ≈ 0,043″ sin λ − 0,011″ cos λ pada T = −10. (2) **Sisa sekuler (0,0014″ + 0,00035″·T + 0,00109″·T²).** Ini selisih bujur Bumi–Bulan barycenter antara deret IPS2000 dan DE441, diukur langsung dari 497 epok DE441: 0,002″ RMS pada 1900–2101, tumbuh menjadi ≈ 0,25″ pada 500 M. Fit kuadratnya mereproduksi koefisien OSS (0,00136; 0,000346; 0,0010913). Tabel di `notice.txt` menunjukkan IPS2000 mereproduksi DE406 pada bujur EMB dengan 0,0020″ RMS (maks. 0,011″) untuk 500–2500 M, sehingga selisih ini adalah selisih DE406 terhadap DE441 dalam ketelitian tersebut. Koreksi ini diuji di luar data fit pada 2101–2498 M (166 epok DE441 dari Horizons, 2026-11-30): RMS bujur setelah koreksi 0,0045″ (maks. 0,0095″), RMS lintang 0,0098″ (maks. 0,016″). Pada 1500–1900 M (167 epok DE441, juga di luar data fit): RMS bujur 0,0030″ (maks. 0,0087″), RMS lintang 0,0067″ (maks. 0,010″). Dengan demikian seluruh rentang IPS2000 (500–2498 M) kini punya data DE441 pembanding. Uji tahan-data lain menunjukkan fit kuadrat dari 500–1500 saja meleset 0,03″ pada 1900–2101, jadi bentuk kuadrat bergantung pada kedua ujung rentang fit. Suku lintang berupa konstanta, padahal perhitungan kerangka memberi ketergantungan T (cos λ: −0,021″ pada T = 0), sehingga lintang pada 1900–2101 bisa meleset hingga ≈ 0,01″.
-- Percepatan sekuler Bulan: bagian non-pasut W1·t² ELP/MPP02 (+6,0590″) diasumsikan sama dengan ELP2000-82B untuk menurunkan ṅ_model = −25,8107″/abad², karena catatan elpmpp02.pdf tidak merinci dekomposisi ini. Efek koreksi ΔW1 ≈ 0,024″ pada 2100 dan ≈ 2,4″ pada 1000 M.
-- Validasi gerhana NASA 500–1500 M (2.374 gerhana Matahari dan 2.424 gerhana Bulan) menunjukkan kesesuaian dengan katalog yang berasal dari teori berbasis ELP dan VSOP87, jadi bukan uji akurasi independen. Uji independen ada pada perbandingan dengan DE441.
+- Untuk era prasasti Jawa Kuno (abad ke-8 sampai ke-16 M), **ΔT historis** harus diperhitungkan sebagai sumber ketidakpastian: orde puluhan sampai ratusan detik untuk 702–1299 M (Morrison dkk., 2021), dengan satu detik ΔT setara ≈ 0,55″ pada posisi Bulan dan ≈ 0,04″ pada posisi Matahari. Selisih OSS terhadap JPL Horizons DE441 pada 500–1500 M (Bulan ≈ 12,5–14,7″ RMS) adalah selisih antarmodel; DE441 bukan kebenaran mutlak, sehingga angka itu bukan galat terhadap langit dan tidak dijumlahkan dengan ketidakpastian ΔT.
 - Heliacal Rise mengabaikan cahaya Bulan, awan, dan cahaya kota; hasilnya tanggal pada resolusi 1 hari untuk pengamat standar, bukan prediksi pengamatan tunggal. Hasil bergantung pada k dan m<sub>z</sub> yang dipilih.
 - Koreksi dX, dY (≈ 0,5 mas) dan LOD tidak diterapkan.
 - Nilai prediksi EOP dari Bulletin A makin kurang pasti ke arah ujung tabel. Setelah tabel berakhir, UT1 diperlakukan ≈ UTC.
@@ -95,9 +92,6 @@ Yang dilakukan skrip: menimpa data final dengan C04 terbaru, menambah rapid dan 
 .
 ├── OSS_OLDJAVA_R2026_11.html     # aplikasi (satu berkas)
 ├── update_eop.py                 # pembaru data EOP IERS
-├── validation/                   # bahan validasi ELP/MPP02 dan IPS2000
-│   ├── eclipse_validation_tools_ELPMPP02.zip   # skrip dan hasil validasi gerhana vs NASA 500–1500 M
-│   └── damais_audit_ELPMPP02_vs_old.json       # audit Damais: ELP/MPP02 vs ELP2000-82B
 ├── index.html                    # pintu masuk GitHub Pages
 ├── manifest.webmanifest          # metadata PWA
 ├── sw.js                         # service worker (offline)
@@ -117,7 +111,7 @@ Jika Anda memakai OSS ΩLDJAVA dalam penelitian, kutip repositori ini (lihat `CI
 
 ## Lisensi
 
-Kode di repositori ini dilisensikan di bawah [MIT License](LICENSE). Data dan model pihak ketiga (VSOP87D, IPS2000, ELP/MPP02, data IERS, katalog gerhana NASA, tabel satuan waktu Hayashi, dan lainnya) tetap tunduk pada ketentuan penyedia masing-masing; lihat [`CITATIONS.md`](CITATIONS.md).
+Kode di repositori ini dilisensikan di bawah [MIT License](LICENSE). Data dan model pihak ketiga (VSOP87D, ELP2000-82B, data IERS, katalog gerhana NASA, tabel satuan waktu Hayashi, dan lainnya) tetap tunduk pada ketentuan penyedia masing-masing; lihat [`CITATIONS.md`](CITATIONS.md).
 
 ## Kontribusi
 

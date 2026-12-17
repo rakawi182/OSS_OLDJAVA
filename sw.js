@@ -1,16 +1,14 @@
 /* Service worker — OSS ΩLDJAVA-astro
  *
- * Strategi: "cache dulu, perbarui di latar belakang".
+ * Strategi: "cache saja bila sudah ada".
  *  - Setelah dibuka sekali, aplikasi berjalan offline.
- *  - Setiap kali dibuka, salinan di cache disajikan langsung, lalu diperiksa ulang ke server
- *    (permintaan bersyarat/ETag: bila tidak berubah, hampir tanpa data). Versi baru yang
- *    ditemukan dipakai pada pembukaan berikutnya.
+ *  - Berkas yang sudah tersimpan tidak diperiksa ulang ke server saat aplikasi dibuka.
  *
- * SAAT MENGUNGGAH VERSI BARU DENGAN NAMA BERKAS BERBEDA, ubah nama berkas di TIGA tempat:
- *   1) APP_FILE di bawah ini   2) index.html (konstanta APP_FILE)   3) tidak perlu mengubah manifest.
- * Bila nama berkas HTML tetap sama, tidak ada yang perlu diubah.
+ * SAAT HTML DIPERBARUI (termasuk oleh update_eop.py): naikkan APP_VERSION.
+ * Jika nama berkas HTML berubah, ubah juga APP_FILE di sini dan di index.html.
  */
 const APP_FILE = 'OSS_OLDJAVA_R2026_11.html';
+const APP_VERSION = '1';   // naikkan setiap kali HTML diperbarui
 const PREFIX = 'oss-oldjava-';       // hanya cache berawalan ini yang dikelola/dihapus oleh SW ini
 const CACHE = PREFIX + 'v2';
 const CORE = [
@@ -26,7 +24,10 @@ const CORE = [
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return Promise.all(CORE.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
+      return Promise.all(CORE.map(function (u) {
+        var p = c.add(new Request(u, { cache: 'reload' }));
+        return u === APP_FILE ? p : p.catch(function () {});   // HTML gagal diunduh: batalkan, dicoba lagi nanti
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -60,11 +61,7 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(
     caches.open(CACHE).then(function (cache) {
       return cache.match(key).then(function (hit) {
-        if (hit) {
-          e.waitUntil(refresh(cache, key).catch(function () {}));
-          return hit;
-        }
-        return refresh(cache, key);
+        return hit || refresh(cache, key);
       });
     }).catch(function () { return fetch(req); })
   );
