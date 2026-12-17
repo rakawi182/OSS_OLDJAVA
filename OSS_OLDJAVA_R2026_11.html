@@ -45022,6 +45022,25 @@ module.exports = EOP;
 <script>
 // PWA: aktif hanya saat dibuka lewat http(s) (mis. GitHub Pages); tidak berpengaruh bila dibuka sebagai berkas lokal.
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  // Panel "versi baru": muncul setelah service worker baru selesai mengunduh dan mengambil alih.
+  if (navigator.serviceWorker.controller) {   // bukan pemasangan pertama
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (document.getElementById("pwa-update")) return;
+      var d = document.createElement("div"), b = document.createElement("button"), x = document.createElement("button");
+      d.id = "pwa-update";
+      d.setAttribute("role", "status");
+      d.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483647;display:flex;gap:8px;align-items:center;padding:12px;background:#1b212c;color:#e8ecf4;border:1px solid #d4b896;border-radius:8px;font:14px Georgia,serif";
+      d.textContent = "Versi baru tersedia";
+      b.textContent = "Muat ulang";
+      b.style.cssText = "margin-left:auto;padding:8px 14px;background:#d4b896;color:#0e1117;border:0;border-radius:6px;font:inherit";
+      b.onclick = function () { location.reload(); };
+      x.textContent = "Nanti";
+      x.style.cssText = "padding:8px 10px;background:none;color:inherit;border:1px solid #667;border-radius:6px;font:inherit";
+      x.onclick = function () { d.remove(); };
+      d.appendChild(b); d.appendChild(x);
+      document.body.appendChild(d);
+    });
+  }
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 }
 </script>
