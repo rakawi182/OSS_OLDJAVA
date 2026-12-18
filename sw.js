@@ -8,7 +8,7 @@
  * Jika nama berkas HTML berubah, ubah juga APP_FILE di sini dan di index.html.
  */
 const APP_FILE = 'OSS_OLDJAVA_R2026_11.html';
-const APP_VERSION = '2';   // naikkan setiap kali HTML diperbarui
+const APP_VERSION = '3';   // naikkan setiap kali HTML diperbarui
 const PREFIX = 'oss-oldjava-';       // hanya cache berawalan ini yang dikelola/dihapus oleh SW ini
 const CACHE = PREFIX + 'v2';
 const CORE = [
